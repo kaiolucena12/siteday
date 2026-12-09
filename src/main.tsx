@@ -23,6 +23,9 @@ import './style.css';
 // IMAGEM PRINCIPAL DO SITE
 const heroImage = '/imagens/day-hero.png';
 
+// LINK DO SISTEMA DE AGENDAMENTO
+const bookingUrl = 'https://daydesign.vercel.app/cliente';
+
 // WHATSAPP
 const wa = (
   text = 'Olá, Day! Gostaria de agendar um horário e conhecer os serviços.'
@@ -98,7 +101,7 @@ const gallery = [
 const faqs = [
   [
     'Como faço para agendar?',
-    'Escolha seu serviço e fale pelo WhatsApp para combinar um horário disponível.'
+    'Clique em Agende seu horário para acessar nosso sistema de agendamento online. Se tiver dúvidas, entre em contato pelo WhatsApp.'
   ],
   [
     'Quanto custa cada serviço?',
@@ -170,9 +173,10 @@ function App() {
           ))}
         </nav>
 
+        {/* AGENDAMENTO ONLINE */}
         <a
           className="header-cta"
-          href={wa()}
+          href={bookingUrl}
           target="_blank"
           rel="noreferrer"
         >
@@ -215,9 +219,11 @@ function App() {
             </p>
 
             <div className="hero-actions">
+
+              {/* AGENDAMENTO ONLINE */}
               <a
                 className="button primary"
-                href={wa()}
+                href={bookingUrl}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -239,7 +245,7 @@ function App() {
 
           <div className="hero-visual">
 
-            {/* NOVA FOTO PRINCIPAL DA DAY */}
+            {/* FOTO PRINCIPAL DA DAY */}
             <div className="hero-image">
               <img
                 className="photo"
@@ -310,6 +316,7 @@ function App() {
             {services.map((s, i) => (
               <article className="service" key={s.title}>
 
+                {/* CONSULTA DO SERVIÇO PELO WHATSAPP */}
                 <a
                   className="service-image"
                   href={wa(
@@ -336,10 +343,11 @@ function App() {
 
                 <p>{s.desc}</p>
 
+                {/* ATENDIMENTO PERSONALIZADO PELO WHATSAPP */}
                 <a
                   className="text-link"
                   href={wa(
-                    `Olá, Day! Quero agendar ${s.title}.`
+                    `Olá, Day! Gostaria de consultar valores e horários para ${s.title}.`
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -405,9 +413,10 @@ function App() {
               ))}
             </div>
 
+            {/* AGENDAMENTO ONLINE */}
             <a
               className="button primary"
-              href={wa()}
+              href={bookingUrl}
               target="_blank"
               rel="noreferrer"
             >
@@ -503,7 +512,7 @@ function App() {
 
         </section>
 
-        {/* CHAMADA PARA AGENDAMENTO */}
+        {/* CHAMADA PARA DESIGN PERSONALIZADO */}
         <section className="manifesto">
 
           <Sparkles size={24} />
@@ -514,9 +523,12 @@ function App() {
             <em>Suas unhas também podem ser.</em>
           </h2>
 
+          {/* WHATSAPP */}
           <a
             className="button outline"
-            href={wa()}
+            href={wa(
+              'Olá, Day! Gostaria de conversar sobre um design personalizado para minhas unhas.'
+            )}
             target="_blank"
             rel="noreferrer"
           >
@@ -565,7 +577,7 @@ function App() {
 
         </section>
 
-        {/* CONTATO */}
+        {/* CONTATO E AGENDAMENTO */}
         <section className="contact" id="contato">
 
           <div className="eyebrow">
@@ -579,20 +591,52 @@ function App() {
           </h2>
 
           <p>
-            Escolha seu estilo. Converse com a Day.
-            Reserve seu horário.
+            Escolha seu estilo, encontre o melhor horário
+            e reserve seu momento de beleza.
           </p>
 
-          <a
-            className="button light"
-            href={wa()}
-            target="_blank"
-            rel="noreferrer"
+          {/* BOTÕES DE AGENDAMENTO E WHATSAPP */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '15px'
+            }}
           >
-            <MessageCircle size={20} />
-            Agendar pelo WhatsApp
-            <ArrowUpRight size={18} />
-          </a>
+
+            {/* AGENDAMENTO ONLINE */}
+            <a
+              className="button light"
+              href={bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <CalendarDays size={20} />
+              Agendar meu horário
+              <ArrowUpRight size={18} />
+            </a>
+
+            {/* ATENDIMENTO PELO WHATSAPP */}
+            <a
+              className="button outline"
+              href={wa(
+                'Olá, Day! Gostaria de tirar algumas dúvidas sobre os serviços.'
+              )}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                color: '#fff4e7',
+                borderColor: '#e7b9b6'
+              }}
+            >
+              <MessageCircle size={20} />
+              Fale pelo WhatsApp
+              <ArrowUpRight size={18} />
+            </a>
+
+          </div>
 
           <span className="phone">
             {config.telefone}
@@ -633,10 +677,12 @@ function App() {
       {/* WHATSAPP FLUTUANTE */}
       <a
         className="floating"
-        href={wa()}
+        href={wa(
+          'Olá, Day! Gostaria de conhecer melhor os seus serviços.'
+        )}
         target="_blank"
         rel="noreferrer"
-        aria-label="Agendar pelo WhatsApp"
+        aria-label="Fale com a Day pelo WhatsApp"
       >
         <MessageCircle size={26} />
       </a>
@@ -673,10 +719,11 @@ function App() {
               {gallery.find(g => g.n === selected)?.title}
             </h3>
 
+            {/* ENVIAR INSPIRAÇÃO PELO WHATSAPP */}
             <a
               className="button primary"
               href={wa(
-                `Olá, Day! Gostei da inspiração ${gallery.find(g => g.n === selected)?.title} e gostaria de agendar.`
+                `Olá, Day! Gostei da inspiração ${gallery.find(g => g.n === selected)?.title} e gostaria de saber mais sobre esse design.`
               )}
               target="_blank"
               rel="noreferrer"
